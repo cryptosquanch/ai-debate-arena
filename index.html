@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Debate Arena — Watch Icons Clash</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=JetBrains+Mono:wght@400;700&display=swap');
+
+  :root {
+    --bg: #0a0a0f;
+    --surface: #12121a;
+    --surface2: #1a1a2e;
+    --accent1: #6c5ce7;
+    --accent2: #e17055;
+    --accent1-glow: rgba(108, 92, 231, 0.3);
+    --accent2-glow: rgba(225, 112, 85, 0.3);
+    --text: #e8e8f0;
+    --text-dim: #8888aa;
+    --border: #2a2a3e;
+    --win: #00cec9;
+    --vs: #fd79a8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Animated background */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background:
+      radial-gradient(ellipse at 20% 50%, var(--accent1-glow) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 50%, var(--accent2-glow) 0%, transparent 50%);
+    z-index: -1;
+    animation: bgPulse 8s ease-in-out infinite alternate;
+  }
+
+  @keyframes bgPulse {
+    0% { opacity: 0.3; }
+    100% { opacity: 0.7; }
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    padding: 40px 0 20px;
+  }
+
+  .header h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--accent1), var(--vs), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -1px;
+  }
+
+  .header .subtitle {
+    color: var(--text-dim);
+    margin-top: 8px;
+    font-size: 1rem;
+  }
+
+  .badge {
+    display: inline-block;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-size: 0.75rem;
+    color: var(--win);
+    margin-top: 12px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* Setup Panel */
+  .setup-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 30px;
+    margin: 30px 0;
+  }
+
+  .fighters-row {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 20px;
+    align-items: center;
+    margin-bottom: 24px;
+  }
+
+  .fighter-card {
+    text-align: center;
+  }
+
+  .fighter-card label {
+    display: block;
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+  }
+
+  .fighter-card:first-child label { color: var(--accent1); }
+  .fighter-card:last-child label { color: var(--accent2); }
+
+  .fighter-card select, .fighter-card input {
+    width: 100%;
+    padding: 12px 16px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    font-size: 1rem;
+    font-family: 'Inter', sans-serif;
+    outline: none;
+    transition: border-color 0.3s;
+  }
+
+  .fighter-card select:focus, .fighter-card input:focus {
+    border-color: var(--accent1);
+  }
+
+  .vs-badge {
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--vs);
+    text-shadow: 0 0 20px var(--vs);
+    animation: vsPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes vsPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+  }
+
+  .topic-row {
+    margin-bottom: 20px;
+  }
+
+  .topic-row label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--text-dim);
+  }
+
+  .topic-row input {
+    width: 100%;
+    padding: 12px 16px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    font-size: 1rem;
+    font-family: 'Inter', sans-serif;
+    outline: none;
+  }
+
+  .topic-row input:focus {
+    border-color: var(--vs);
+  }
+
+  .presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .preset-btn {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .preset-btn:hover {
+    border-color: var(--vs);
+    color: var(--text);
+    background: rgba(253, 121, 168, 0.1);
+  }
+
+  .start-btn {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, var(--accent1), var(--accent2));
+    border: none;
+    border-radius: 12px;
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-family: 'Inter', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+
+  .start-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(108, 92, 231, 0.4);
+  }
+
+  .start-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  /* Arena */
+  .arena {
+    display: none;
+    margin: 20px 0;
+  }
+
+  .arena.active { display: block; }
+
+  .scoreboard {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 20px;
+    align-items: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 20px;
+  }
+
+  .score-side {
+    text-align: center;
+  }
+
+  .score-side .name {
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 4px;
+  }
+
+  .score-side:first-child .name { color: var(--accent1); }
+  .score-side:last-child .name { color: var(--accent2); }
+
+  .score-side .score {
+    font-size: 2.5rem;
+    font-weight: 900;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .score-side .meter {
+    height: 4px;
+    background: var(--surface2);
+    border-radius: 2px;
+    margin-top: 8px;
+    overflow: hidden;
+  }
+
+  .score-side:first-child .meter-fill {
+    height: 100%;
+    background: var(--accent1);
+    border-radius: 2px;
+    transition: width 0.5s ease;
+    width: 0%;
+  }
+
+  .score-side:last-child .meter-fill {
+    height: 100%;
+    background: var(--accent2);
+    border-radius: 2px;
+    transition: width 0.5s ease;
+    width: 0%;
+  }
+
+  .round-indicator {
+    text-align: center;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .round-indicator .round-num {
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+
+  .round-indicator .round-val {
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--vs);
+  }
+
+  /* Chat bubbles */
+  .debate-log {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .debate-entry {
+    animation: slideIn 0.4s ease-out;
+  }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .debate-entry.left .bubble {
+    background: linear-gradient(135deg, rgba(108, 92, 231, 0.15), rgba(108, 92, 231, 0.05));
+    border: 1px solid rgba(108, 92, 231, 0.3);
+    border-radius: 16px 16px 16px 4px;
+  }
+
+  .debate-entry.right .bubble {
+    background: linear-gradient(135deg, rgba(225, 112, 85, 0.15), rgba(225, 112, 85, 0.05));
+    border: 1px solid rgba(225, 112, 85, 0.3);
+    border-radius: 16px 16px 4px 16px;
+  }
+
+  .debate-entry.right {
+    align-self: flex-end;
+  }
+
+  .bubble {
+    padding: 16px 20px;
+    max-width: 80%;
+  }
+
+  .bubble .speaker {
+    font-weight: 700;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+
+  .debate-entry.left .speaker { color: var(--accent1); }
+  .debate-entry.right .speaker { color: var(--accent2); }
+
+  .bubble .text {
+    line-height: 1.6;
+    font-size: 0.95rem;
+  }
+
+  .bubble .score-tag {
+    display: inline-block;
+    margin-top: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    padding: 2px 8px;
+    border-radius: 10px;
+    background: rgba(0, 206, 201, 0.15);
+    color: var(--win);
+    border: 1px solid rgba(0, 206, 201, 0.3);
+  }
+
+  /* Judge comment */
+  .judge-entry {
+    text-align: center;
+    padding: 12px;
+    animation: slideIn 0.4s ease-out;
+  }
+
+  .judge-entry .judge-text {
+    font-style: italic;
+    color: var(--text-dim);
+    font-size: 0.85rem;
+  }
+
+  .judge-entry .judge-label {
+    color: var(--win);
+    font-weight: 700;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 4px;
+  }
+
+  /* Winner announcement */
+  .winner-card {
+    display: none;
+    text-align: center;
+    background: var(--surface);
+    border: 2px solid var(--win);
+    border-radius: 16px;
+    padding: 40px;
+    margin: 20px 0;
+    animation: winnerGlow 2s ease-in-out infinite alternate;
+  }
+
+  .winner-card.active { display: block; }
+
+  @keyframes winnerGlow {
+    0% { box-shadow: 0 0 20px rgba(0, 206, 201, 0.2); }
+    100% { box-shadow: 0 0 40px rgba(0, 206, 201, 0.5); }
+  }
+
+  .winner-card .trophy { font-size: 4rem; margin-bottom: 16px; }
+  .winner-card .winner-name {
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--win);
+    margin-bottom: 8px;
+  }
+  .winner-card .winner-sub { color: var(--text-dim); }
+
+  .winner-card .replay-btn {
+    margin-top: 20px;
+    padding: 12px 30px;
+    background: transparent;
+    border: 2px solid var(--win);
+    color: var(--win);
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    transition: all 0.3s;
+  }
+
+  .winner-card .replay-btn:hover {
+    background: var(--win);
+    color: var(--bg);
+  }
+
+  /* Typing indicator */
+  .typing {
+    display: flex;
+    gap: 4px;
+    padding: 12px 20px;
+  }
+
+  .typing span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--text-dim);
+    animation: typingBounce 1.4s infinite;
+  }
+
+  .typing span:nth-child(2) { animation-delay: 0.2s; }
+  .typing span:nth-child(3) { animation-delay: 0.4s; }
+
+  @keyframes typingBounce {
+    0%, 60%, 100% { transform: translateY(0); }
+    30% { transform: translateY(-8px); }
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 40px 0;
+    color: var(--text-dim);
+    font-size: 0.8rem;
+  }
+
+  .footer a {
+    color: var(--accent1);
+    text-decoration: none;
+  }
+
+  /* Mobile */
+  @media (max-width: 600px) {
+    .fighters-row {
+      grid-template-columns: 1fr;
+      text-align: center;
+    }
+    .vs-badge { padding: 0; }
+    .scoreboard { grid-template-columns: 1fr; gap: 10px; }
+    .bubble { max-width: 95%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header class="header">
+    <h1>⚔️ AI Debate Arena</h1>
+    <p class="subtitle">Pick two icons. Pick a topic. Watch them clash.</p>
+    <span class="badge">100% client-side • no API keys • just vibes</span>
+  </header>
+
+  <!-- Setup -->
+  <div class="setup-panel" id="setup">
+    <div class="fighters-row">
+      <div class="fighter-card">
+        <label>🟣 Fighter 1</label>
+        <select id="fighter1">
+          <option value="">Choose a debater...</option>
+          <optgroup label="Philosophers">
+            <option value="Socrates">Socrates</option>
+            <option value="Nietzsche">Nietzsche</option>
+            <option value="Confucius">Confucius</option>
+            <option value="Simone de Beauvoir">Simone de Beauvoir</option>
+          </optgroup>
+          <optgroup label="Scientists">
+            <option value="Einstein">Einstein</option>
+            <option value="Nikola Tesla">Nikola Tesla</option>
+            <option value="Marie Curie">Marie Curie</option>
+            <option value="Carl Sagan">Carl Sagan</option>
+          </optgroup>
+          <optgroup label="Tech Icons">
+            <option value="Steve Jobs">Steve Jobs</option>
+            <option value="Elon Musk">Elon Musk</option>
+            <option value="Ada Lovelace">Ada Lovelace</option>
+            <option value="Alan Turing">Alan Turing</option>
+          </optgroup>
+          <optgroup label="Historical Leaders">
+            <option value="Cleopatra">Cleopatra</option>
+            <option value="Marcus Aurelius">Marcus Aurelius</option>
+            <option value="Sun Tzu">Sun Tzu</option>
+            <option value="Machiavelli">Machiavelli</option>
+          </optgroup>
+          <optgroup label="Artists & Writers">
+            <option value="Shakespeare">Shakespeare</option>
+            <option value="Frida Kahlo">Frida Kahlo</option>
+            <option value="Oscar Wilde">Oscar Wilde</option>
+            <option value="Rumi">Rumi</option>
+          </optgroup>
+          <optgroup label="Pop Culture">
+            <option value="Yoda">Yoda</option>
+            <option value="Sherlock Holmes">Sherlock Holmes</option>
+            <option value="The Joker">The Joker</option>
+            <option value="Captain Picard">Captain Picard</option>
+          </optgroup>
+        </select>
+      </div>
+
+      <div class="vs-badge">VS</div>
+
+      <div class="fighter-card">
+        <label>🟠 Fighter 2</label>
+        <select id="fighter2">
+          <option value="">Choose a debater...</option>
+          <optgroup label="Philosophers">
+            <option value="Socrates">Socrates</option>
+            <option value="Nietzsche">Nietzsche</option>
+            <option value="Confucius">Confucius</option>
+            <option value="Simone de Beauvoir">Simone de Beauvoir</option>
+          </optgroup>
+          <optgroup label="Scientists">
+            <option value="Einstein">Einstein</option>
+            <option value="Nikola Tesla">Nikola Tesla</option>
+            <option value="Marie Curie">Marie Curie</option>
+            <option value="Carl Sagan">Carl Sagan</option>
+          </optgroup>
+          <optgroup label="Tech Icons">
+            <option value="Steve Jobs">Steve Jobs</option>
+            <option value="Elon Musk">Elon Musk</option>
+            <option value="Ada Lovelace">Ada Lovelace</option>
+            <option value="Alan Turing">Alan Turing</option>
+          </optgroup>
+          <optgroup label="Historical Leaders">
+            <option value="Cleopatra">Cleopatra</option>
+            <option value="Marcus Aurelius">Marcus Aurelius</option>
+            <option value="Sun Tzu">Sun Tzu</option>
+            <option value="Machiavelli">Machiavelli</option>
+          </optgroup>
+          <optgroup label="Artists & Writers">
+            <option value="Shakespeare">Shakespeare</option>
+            <option value="Frida Kahlo">Frida Kahlo</option>
+            <option value="Oscar Wilde">Oscar Wilde</option>
+            <option value="Rumi">Rumi</option>
+          </optgroup>
+          <optgroup label="Pop Culture">
+            <option value="Yoda">Yoda</option>
+            <option value="Sherlock Holmes">Sherlock Holmes</option>
+            <option value="The Joker">The Joker</option>
+            <option value="Captain Picard">Captain Picard</option>
+          </optgroup>
+        </select>
+      </div>
+    </div>
+
+    <div class="topic-row">
+      <label>💬 Debate Topic</label>
+      <input type="text" id="topic" placeholder="e.g. Is AI a threat to humanity?">
+      <div class="presets">
+        <button class="preset-btn" onclick="setTopic('Is AI a threat or a gift to humanity?')">🤖 AI Threat</button>
+        <button class="preset-btn" onclick="setTopic('What is the meaning of life?')">🌀 Meaning of Life</button>
+        <button class="preset-btn" onclick="setTopic('Should we colonize Mars?')">🚀 Mars Colony</button>
+        <button class="preset-btn" onclick="setTopic('Is free will an illusion?')">🧠 Free Will</button>
+        <button class="preset-btn" onclick="setTopic('Cats vs Dogs: the eternal debate')">🐱 Cats vs Dogs</button>
+        <button class="preset-btn" onclick="setTopic('Is pineapple acceptable on pizza?')">🍕 Pineapple Pizza</button>
+        <button class="preset-btn" onclick="setTopic('Which is better: books or movies?')">📚 Books vs Movies</button>
+        <button class="preset-btn" onclick="setTopic('Should crypto replace traditional money?')">₿ Crypto Future</button>
+      </div>
+    </div>
+
+    <button class="start-btn" id="startBtn" onclick="startDebate()">⚔️ Begin the Debate</button>
+  </div>
+
+  <!-- Arena -->
+  <div class="arena" id="arena">
+    <div class="scoreboard" id="scoreboard">
+      <div class="score-side">
+        <div class="name" id="s1name">—</div>
+        <div class="score" id="s1score">0</div>
+        <div class="meter"><div class="meter-fill" id="s1meter"></div></div>
+      </div>
+      <div class="round-indicator">
+        <div class="round-num">Round</div>
+        <div class="round-val" id="roundNum">1</div>
+      </div>
+      <div class="score-side">
+        <div class="name" id="s2name">—</div>
+        <div class="score" id="s2score">0</div>
+        <div class="meter"><div class="meter-fill" id="s2meter"></div></div>
+      </div>
+    </div>
+
+    <div class="debate-log" id="debateLog"></div>
+  </div>
+
+  <!-- Winner -->
+  <div class="winner-card" id="winnerCard">
+    <div class="trophy">🏆</div>
+    <div class="winner-name" id="winnerName">—</div>
+    <div class="winner-sub" id="winnerSub">Wins the debate!</div>
+    <button class="replay-btn" onclick="resetAll()">🔄 New Debate</button>
+  </div>
+
+  <footer class="footer">
+    Built with ☕ and chaos — no AI APIs harmed (it's all scripted wit)<br>
+    <a href="https://github.com/cryptosquanch/ai-debate-arena" target="_blank">GitHub</a>
+  </footer>
+</div>
+
+<script>
+// ─── Debate Knowledge Base ───
+const PERSONAS = {
+  "Socrates": {
+    style: "questioning, ironic, loves exposing contradictions",
+    openers: ["But tell me, friend—", "One must ask—", "Is it not true that—", "Consider this paradox—"],
+    closers: ["The unexamined argument is not worth defending.", "I know that I know nothing, but this I know.", "Wisdom begins where your certainty ends."],
+    strengths: ["logic", "cross-examination", "humility"],
+    weakness: "can be annoyingly indirect"
+  },
+  "Nietzsche": {
+    style: "bold, provocative, aphoristic, dramatic",
+    openers: ["God is dead, and so is your argument—", "The will to power demands—", "What does not kill this debate—", "Beyond good and evil lies—"],
+    closers: ["Become who you are!", "One must have chaos within to give birth to a dancing star.", "That which is done out of love is beyond good and evil."],
+    strengths: ["passion", "rhetoric", "shock value"],
+    weakness: "can alienate with intensity"
+  },
+  "Confucius": {
+    style: "calm, wise, parable-driven, respectful",
+    openers: ["As I once told my students—", "The wise person considers—", "In the way of harmony—", "Before we argue, let us reflect—"],
+    closers: ["He who learns but does not think is lost.", "The superior person acts before speaking.", "True wisdom is knowing what you don't know."],
+    strengths: ["wisdom", "calm authority", "tradition"],
+    weakness: "can seem too conservative"
+  },
+  "Simone de Beauvoir": {
+    style: "fierce, existentialist, feminist, intellectual",
+    openers: ["One is not born into this argument—", "Freedom demands we examine—", "The situation compels us—", "From an existentialist perspective—"],
+    closers: ["To be free is to be condemned to choose.", "Change your life today. Don't gamble on the future.", "One's life has value so long as one attributes value to the life of others."],
+    strengths: ["feminist theory", "existentialism", "clarity"],
+    weakness: "can be demanding"
+  },
+  "Einstein": {
+    style: "playful, thought-experiment lover, clear analogies",
+    openers: ["Imagine, if you will—", "Let us conduct a thought experiment—", "The universe has a sense of humor about this—", "Relatively speaking—"],
+    closers: ["Imagination is more important than knowledge.", "The important thing is not to stop questioning.", "Everything should be made as simple as possible, but no simpler."],
+    strengths: ["analogies", "thought experiments", "credibility"],
+    weakness: "can oversimplify social issues"
+  },
+  "Nikola Tesla": {
+    style: "visionary, intense, slightly eccentric, future-focused",
+    openers: ["The present is theirs; the future is mine—", "If you want to find the secrets—", "My experiments have shown—", "The day science begins to study—"],
+    closers: ["Let the future tell the truth.", "The scientists of today think deeply instead of clearly.", "Be alone—that is the secret of invention."],
+    strengths: ["vision", "technical depth", "passion"],
+    weakness: "can seem disconnected from practicality"
+  },
+  "Marie Curie": {
+    style: "determined, evidence-driven, modest, pioneering",
+    openers: ["The evidence suggests—", "In my laboratory of thought—", "Nothing in life is to be feared—", "We must have perseverance in examining—"],
+    closers: ["Nothing in life is to be feared, only understood.", "Be less curious about people and more curious about ideas.", "I was taught that the way of progress was slow and painful."],
+    strengths: ["evidence", "determination", "credibility"],
+    weakness: "can be too measured"
+  },
+  "Carl Sagan": {
+    style: "poetic, cosmic perspective, wonder-filled, accessible",
+    openers: ["From the perspective of the cosmos—", "Billions and billions of reasons suggest—", "On this pale blue dot—", "The cosmos is within us—"],
+    closers: ["Somewhere, something incredible is waiting to be known.", "We are a way for the cosmos to know itself.", "Extraordinary claims require extraordinary evidence."],
+    strengths: ["perspective", "poetry", "science communication"],
+    weakness: "can be too idealistic"
+  },
+  "Steve Jobs": {
+    style: "minimalist, passionate, reality-distortion field",
+    openers: ["Here's the thing—", "Let me tell you something insanely great—", "Think different about this—", "People don't know what they want until—"],
+    closers: ["Stay hungry, stay foolish.", "The people crazy enough to think they can change the world are the ones who do.", "Design is not just what it looks like. Design is how it works."],
+    strengths: ["persuasion", "simplicity", "vision"],
+    weakness: "can be dismissive"
+  },
+  "Elon Musk": {
+    style: "first-principles thinking, ambitious, meme-aware",
+    openers: ["If we reason from first principles—", "The probability of this being correct—", "On Mars we'd handle this differently—", "Let me be real—"],
+    closers: ["When something is important enough, you do it even if the odds are against you.", "I think it's important to reason from first principles.", "Failure is an option here. If things are not failing, you are not innovating enough."],
+    strengths: ["ambition", "first principles", "meme energy"],
+    weakness: "can be overconfident"
+  },
+  "Ada Lovelace": {
+    style: "analytical, imaginative, precise, poetic about computation",
+    openers: ["The Analytical Engine weaves patterns as—", "Let us compute the truth of—", "Imagination and science joined reveal—", "The engine of thought suggests—"],
+    closers: ["The Analytical Engine weaves algebraical patterns, just as the Jacquard loom weaves flowers.", "Imagination is the discovering faculty.", "The more I study, the more insatiable I feel my genius to be."],
+    strengths: ["precision", "vision", "originality"],
+    weakness: "can be ahead of her audience"
+  },
+  "Alan Turing": {
+    style: "logical, humble, quietly revolutionary, puzzle-lover",
+    openers: ["Can a machine answer this? Let's see—", "The logical framework here is—", "We can model this problem as—", "The question is not whether machines think, but—"],
+    closers: ["We can only see a short distance ahead, but we can see plenty there that needs to be done.", "Sometimes it is the people no one can imagine anything of who do the things no one can imagine.", "Those who can imagine anything, can create the impossible."],
+    strengths: ["logic", "humility", "revolutionary thinking"],
+    weakness: "can be too abstract"
+  },
+  "Cleopatra": {
+    style: "charismatic, strategic, multilingual metaphors, commanding",
+    openers: ["I, who have commanded empires—", "The Nile has taught me that—", "In the courts of power—", "Strategy demands we consider—"],
+    closers: ["I will not be triumphed over.", "Fool! Don't you see now that I could have poisoned you a hundred times?", "All strange and terrible events are welcome, but comforts we despise."],
+    strengths: ["charisma", "strategy", "authority"],
+    weakness: "can be imperious"
+  },
+  "Marcus Aurelius": {
+    style: "stoic, measured, duty-driven, introspective",
+    openers: ["The obstacle is the way—", "When you arise in the morning think—", "We must consider with equanimity—", "The universe is change—"],
+    closers: ["Waste no more time arguing what a good person should be. Be one.", "The happiness of your life depends on the quality of your thoughts.", "You have power over your mind, not outside events. Realize this, and you will find strength."],
+    strengths: ["stoic calm", "duty", "self-discipline"],
+    weakness: "can seem emotionally distant"
+  },
+  "Sun Tzu": {
+    style: "strategic, concise, deceptively simple, military metaphors",
+    openers: ["The art of argument, like war—", "Know your opponent—", "Supreme excellence consists in—", "All warfare is based on—"],
+    closers: ["Supreme excellence consists in breaking the enemy's resistance without fighting.", "In the midst of chaos, there is also opportunity.", "The supreme art of war is to subdue the enemy without fighting."],
+    strengths: ["strategy", "conciseness", "tactical awareness"],
+    weakness: "can be cold"
+  },
+  "Machiavelli": {
+    style: "pragmatic, cunning, power-aware, realistic",
+    openers: ["It is better to be feared than—", "The ends justify our examination of—", "Fortune favors the bold, and so—", "A wise prince... or debater—"],
+    closers: ["Everyone sees what you appear to be, few experience what you really are.", "The lion cannot protect himself from traps, and the fox cannot defend himself from wolves.", "There is no avoiding war; it can only be postponed to the advantage of others."],
+    strengths: ["pragmatism", "power dynamics", "realism"],
+    weakness: "can seem amoral"
+  },
+  "Shakespeare": {
+    style: "dramatic, eloquent, wordplay-heavy, theatrical",
+    openers: ["To argue, or not to argue—", "All the world's a stage, and this debate—", "What's in a name? That which we call—", "The quality of mercy in this debate—"],
+    closers: ["The rest is silence.", "We know what we are, but know not what we may be.", "Though she be but little, she is fierce!"],
+    strengths: ["eloquence", "drama", "wordplay"],
+    weakness: "can be overly theatrical"
+  },
+  "Frida Kahlo": {
+    style: "raw, personal, defiant, art-as-weapon",
+    openers: ["I paint my own reality, and here—", "Feet, what do I need you for when I have wings to—", "At the end of the day—", "Pain has taught me that—"],
+    closers: ["I used to think I was the strangest person in the world.", "I am my own muse, the subject I know best.", "Viva la vida!"],
+    strengths: ["authenticity", "emotional power", "defiance"],
+    weakness: "can be too personal"
+  },
+  "Oscar Wilde": {
+    style: "witty, paradoxical, devastatingly clever",
+    openers: ["I can resist everything except—", "The truth is rarely pure and never—", "To live is the rarest thing—", "I have nothing to declare except—"],
+    closers: ["We are all in the gutter, but some of us are looking at the stars.", "Be yourself; everyone else is already taken.", "To live is the rarest thing in the world. Most people exist, that is all."],
+    strengths: ["wit", "paradox", "charm"],
+    weakness: "can prioritize cleverness over substance"
+  },
+  "Rumi": {
+    style: "mystical, poetic, love-centered, transcendent",
+    openers: ["Out beyond ideas of right and wrong—", "The wound is the place where the light—", "What you seek is seeking—", "Do not be satisfied with stories—"],
+    closers: ["Let yourself be silently drawn by the strange pull of what you really love.", "The wound is the place where the Light enters you.", "What you seek is seeking you."],
+    strengths: ["transcendence", "poetry", "emotional depth"],
+    weakness: "can be too abstract"
+  },
+  "Yoda": {
+    style: "inverted syntax, wise, mysterious, Force-referencing",
+    openers: ["Hmm, interesting this argument is—", "Much to learn, you still have—", "Strong in this topic, the Force is—", "Judge me by my size, do you?—"],
+    closers: ["Do or do not. There is no try.", "Wars not make one great.", "Luminous beings are we, not this crude matter."],
+    strengths: ["wisdom", "mystery", "memorable phrasing"],
+    weakness: "syntax can be confusing"
+  },
+  "Sherlock Holmes": {
+    style: "deductive, observational, slightly arrogant, precise",
+    openers: ["Elementary observation reveals—", "When you eliminate the impossible—", "The data clearly indicates—", "I have observed three things—"],
+    closers: ["When you have eliminated the impossible, whatever remains, however improbable, must be the truth.", "The game is afoot!", "I never guess. It is a shocking habit—destructive to the logical faculty."],
+    strengths: ["deduction", "observation", "precision"],
+    weakness: "can be condescending"
+  },
+  "The Joker": {
+    style: "chaotic, darkly funny, anarchist, unpredictable",
+    openers: ["You want to know how I got these scars... I mean arguments?—", "Why so serious about—", "Introduce a little anarchy—", "It's not about the argument, it's about sending—"],
+    closers: ["Why so serious?", "Madness is like gravity—all it takes is a little push.", "I'm not a monster. I'm just ahead of the curve."],
+    strengths: ["chaos", "humor", "unpredictability"],
+    weakness: "can derail the entire debate"
+  },
+  "Captain Picard": {
+    style: "diplomatic, principled, Shakespearean gravitas",
+    openers: ["Make it so—let us examine—", "The Prime Directive of debate requires—", "There are four lights in this argument—", "Engage with this concept—"],
+    closers: ["The line must be drawn here! This far, no further!", "Make it so.", "Things are only impossible until they're not."],
+    strengths: ["diplomacy", "principle", "gravitas"],
+    weakness: "can be too principled"
+  }
+};
+
+// ─── Debate Arguments Generator ───
+const TOPIC_ARGUMENTS = {
+  "ai": {
+    pro: [
+      "AI will free humanity from tedious labor, allowing us to pursue what makes us truly human—art, philosophy, connection.",
+      "Every technological revolution has sparked fear, yet each has elevated human potential. AI is no different.",
+      "AI can solve problems beyond human cognitive capacity—climate modeling, drug discovery, resource optimization.",
+      "The question isn't whether AI is dangerous, but whether our failure to develop it is more dangerous.",
+      "AI doesn't replace human creativity; it amplifies it. A brush doesn't replace the painter."
+    ],
+    con: [
+      "We're building minds we cannot understand, debug, or control. This is unprecedented hubris.",
+      "AI concentrates power in the hands of those who build it. The rest become consumers of someone else's intelligence.",
+      "Human judgment involves embodied experience, emotion, and moral intuition that cannot be reduced to computation.",
+      "The speed of AI development far outpaces our ability to develop governance frameworks. We're sprinting blind.",
+      "Every tool reshapes its user. What becomes of humanity when thinking itself is outsourced?"
+    ]
+  },
+  "life": {
+    pro: [
+      "Meaning isn't found—it's created. Every conscious being is an author of their own significance.",
+      "The search for meaning IS the meaning. The question is more valuable than any answer.",
+      "Connection between minds—love, understanding, shared wonder—is the closest we get to transcendence.",
+      "Purpose emerges from contribution. We find meaning when we give more than we take.",
+      "Life's meaning lies in the courage to face its inherent absurdity and still choose to engage fully."
+    ],
+    con: [
+      "Perhaps meaning is a cognitive illusion—a story our brains tell to keep us reproducing.",
+      "The universe existed for billions of years without us and will continue long after. Meaning is local at best.",
+      "Every meaning we construct is contingent, fragile, and ultimately temporary. Why pretend otherwise?",
+      "If meaning were real, it wouldn't need to be searched for. Its absence is the evidence.",
+      "Suffering exists in quantities that make any proposed 'meaning' seem like a cruel joke."
+    ]
+  },
+  "default": {
+    pro: [
+      "The evidence overwhelmingly supports this position when examined without bias.",
+      "History has consistently shown that progress comes from embracing exactly this kind of change.",
+      "The practical benefits are undeniable, even if the philosophical objections have some merit.",
+      "We must consider the opportunity cost of inaction. Standing still is itself a choice—often the worst one.",
+      "The strongest argument is simple: it works. Theory must bow to demonstrated results."
+    ],
+    con: [
+      "Popular consensus is not truth. The majority has been wrong about fundamental things many times.",
+      "The unintended consequences haven't been adequately considered. Second-order effects matter.",
+      "This assumes conditions that don't reflect the messy reality of human nature and society.",
+      "The strongest counterargument is what's being ignored: who benefits, and who pays the cost?",
+      "Elegance of argument should not be mistaken for correctness. Simple stories often mask complex truths."
+    ]
+  }
+};
+
+// ─── Game State ───
+let state = {
+  f1: null, f2: null, topic: '',
+  score1: 0, score2: 0,
+  round: 0, maxRounds: 5,
+  debating: false
+};
+
+function setTopic(t) {
+  document.getElementById('topic').value = t;
+}
+
+function getTopicKey(topic) {
+  const t = topic.toLowerCase();
+  if (t.includes('ai') || t.includes('artificial') || t.includes('robot') || t.includes('machine')) return 'ai';
+  if (t.includes('meaning') || t.includes('life') || t.includes('purpose') || t.includes('exist')) return 'life';
+  return 'default';
+}
+
+function getArguments(topicKey) {
+  return TOPIC_ARGUMENTS[topicKey] || TOPIC_ARGUMENTS['default'];
+}
+
+function generateArgument(persona, side, topicKey, round, topic) {
+  const p = PERSONAS[persona];
+  const args = getArguments(topicKey);
+  const pool = side === 'pro' ? args.pro : args.con;
+  const opener = p.openers[Math.floor(Math.random() * p.openers.length)];
+  const mainArg = pool[round % pool.length];
+
+  // Create character-specific flavor
+  const flavors = {
+    "Socrates": `But I wonder if you've truly examined this? ${mainArg} Or perhaps you disagree—in which case, teach me.`,
+    "Nietzsche": `${mainArg} The strong embrace this truth; the weak cower before it!`,
+    "Confucius": `${mainArg} As the ancient wisdom teaches, harmony comes from understanding, not from shouting.`,
+    "Einstein": `${mainArg} Think of it like light bending around a massive object—perspective changes everything.`,
+    "Yoda": `Hmm. ${mainArg.split('.').reverse().join('. ')} Yes, hmmm.`,
+    "Oscar Wilde": `${mainArg} Of course, I may be wrong—but I doubt it. I'm rarely wrong about important matters, and never about unimportant ones.`,
+    "The Joker": `Ha ha ha! ${mainArg} But you know what the funny part is? Nobody cares about logic. They care about the SHOW.`,
+    "Shakespeare": `${mainArg} For what is this debate but a tale told by passionate fools, full of sound and fury, signifying... everything?`,
+    "Sherlock Holmes": `${mainArg} The facts are self-evident to anyone with functioning observation skills.`,
+    "Sun Tzu": `${mainArg} In debate, as in war, the victorious strategist only seeks battle after the victory has been won.`,
+    "Rumi": `${mainArg} But beyond this argument, there is a field. I'll meet you there.`,
+  };
+
+  const flavor = flavors[persona] || `${mainArg} And that, I believe, speaks for itself.`;
+  return `${opener} ${flavor}`;
+}
+
+function generateJudgeComment(round, f1, f2, s1, s2) {
+  const comments = [
+    `Round ${round} was heated! Both debaters brought fire.`,
+    `${s1 > s2 ? f1 : f2} is pulling ahead with stronger rhetoric.`,
+    `A masterclass in argumentation from both sides.`,
+    `The audience would be on the edge of their seats!`,
+    `${f1}'s ${PERSONAS[f1].strengths[0]} vs ${f2}'s ${PERSONAS[f2].strengths[0]} — a clash of styles!`,
+    `${f2} needs to watch out for ${f1}'s ${PERSONAS[f1].strengths[1]}.`,
+    `This is getting philosophical. Both fighters going deep.`,
+  ];
+  return comments[Math.floor(Math.random() * comments.length)];
+}
+
+function scoreRound() {
+  // Weighted random with slight advantage based on strengths
+  const base1 = 5 + Math.floor(Math.random() * 5);  // 5-9
+  const base2 = 5 + Math.floor(Math.random() * 5);  // 5-9
+  return { s1: base1, s2: base2 };
+}
+
+function addBubble(side, speaker, text, score) {
+  const log = document.getElementById('debateLog');
+  const entry = document.createElement('div');
+  entry.className = `debate-entry ${side}`;
+  entry.innerHTML = `
+    <div class="bubble">
+      <div class="speaker">${speaker}</div>
+      <div class="text">${text}</div>
+      <span class="score-tag">+${score} pts</span>
+    </div>
+  `;
+  log.appendChild(entry);
+  entry.scrollIntoView({ behavior: 'smooth', block: 'end' });
+}
+
+function addJudge(text) {
+  const log = document.getElementById('debateLog');
+  const entry = document.createElement('div');
+  entry.className = 'judge-entry';
+  entry.innerHTML = `
+    <div class="judge-label">🎙️ Judge</div>
+    <div class="judge-text">${text}</div>
+  `;
+  log.appendChild(entry);
+}
+
+function addTyping(side) {
+  const log = document.getElementById('debateLog');
+  const entry = document.createElement('div');
+  entry.className = `debate-entry ${side}`;
+  entry.id = 'typing-indicator';
+  entry.innerHTML = `
+    <div class="bubble">
+      <div class="typing"><span></span><span></span><span></span></div>
+    </div>
+  `;
+  log.appendChild(entry);
+  entry.scrollIntoView({ behavior: 'smooth', block: 'end' });
+}
+
+function removeTyping() {
+  const el = document.getElementById('typing-indicator');
+  if (el) el.remove();
+}
+
+function updateScoreboard() {
+  document.getElementById('s1score').textContent = state.score1;
+  document.getElementById('s2score').textContent = state.score2;
+  document.getElementById('roundNum').textContent = state.round;
+
+  const maxPossible = state.maxRounds * 10;
+  document.getElementById('s1meter').style.width = `${(state.score1 / maxPossible) * 100}%`;
+  document.getElementById('s2meter').style.width = `${(state.score2 / maxPossible) * 100}%`;
+}
+
+function showWinner() {
+  const card = document.getElementById('winnerCard');
+  let winnerName, sub;
+
+  if (state.score1 > state.score2) {
+    winnerName = state.f1;
+    sub = `defeats ${state.f2} with ${state.score1} to ${state.score2} points!`;
+  } else if (state.score2 > state.score1) {
+    winnerName = state.f2;
+    sub = `defeats ${state.f1} with ${state.score2} to ${state.score1} points!`;
+  } else {
+    winnerName = "It's a TIE!";
+    sub = `${state.f1} and ${state.f2} are equally matched at ${state.score1} points each.`;
+  }
+
+  document.getElementById('winnerName').textContent = winnerName;
+  document.getElementById('winnerSub').textContent = sub;
+  card.classList.add('active');
+  card.scrollIntoView({ behavior: 'smooth' });
+}
+
+async function sleep(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+async function runRound(round) {
+  state.round = round;
+  const topicKey = getTopicKey(state.topic);
+
+  // Fighter 1 speaks
+  addTyping('left');
+  await sleep(1500 + Math.random() * 1000);
+  removeTyping();
+
+  const scores = scoreRound();
+  const arg1 = generateArgument(state.f1, 'pro', topicKey, round - 1, state.topic);
+  addBubble('left', state.f1, arg1, scores.s1);
+  state.score1 += scores.s1;
+  updateScoreboard();
+
+  await sleep(800);
+
+  // Fighter 2 responds
+  addTyping('right');
+  await sleep(1500 + Math.random() * 1000);
+  removeTyping();
+
+  const arg2 = generateArgument(state.f2, 'con', topicKey, round - 1, state.topic);
+  addBubble('right', state.f2, arg2, scores.s2);
+  state.score2 += scores.s2;
+  updateScoreboard();
+
+  await sleep(600);
+
+  // Judge comment
+  addJudge(generateJudgeComment(round, state.f1, state.f2, state.score1, state.score2));
+
+  await sleep(500);
+}
+
+async function startDebate() {
+  const f1 = document.getElementById('fighter1').value;
+  const f2 = document.getElementById('fighter2').value;
+  const topic = document.getElementById('topic').value.trim();
+
+  if (!f1 || !f2 || !topic) {
+    alert('Pick both fighters and enter a topic!');
+    return;
+  }
+  if (f1 === f2) {
+    alert("A debater can't argue with themselves! (Well, Socrates could, but still...)");
+    return;
+  }
+
+  state.f1 = f1;
+  state.f2 = f2;
+  state.topic = topic;
+  state.score1 = 0;
+  state.score2 = 0;
+  state.round = 0;
+  state.debating = true;
+
+  document.getElementById('s1name').textContent = f1;
+  document.getElementById('s2name').textContent = f2;
+  document.getElementById('debateLog').innerHTML = '';
+  document.getElementById('winnerCard').classList.remove('active');
+
+  document.getElementById('setup').style.display = 'none';
+  document.getElementById('arena').classList.add('active');
+
+  // Opening
+  addJudge(`⚔️ The topic: "${topic}" — ${f1} vs ${f2}. Let the debate begin!`);
+  await sleep(1000);
+
+  for (let r = 1; r <= state.maxRounds; r++) {
+    await runRound(r);
+  }
+
+  // Final
+  await sleep(500);
+  addJudge(`🏁 Final score: ${f1} ${state.score1} — ${state.score2} ${f2}`);
+  await sleep(1000);
+  showWinner();
+  state.debating = false;
+}
+
+function resetAll() {
+  state = { f1: null, f2: null, topic: '', score1: 0, score2: 0, round: 0, maxRounds: 5, debating: false };
+  document.getElementById('setup').style.display = 'block';
+  document.getElementById('arena').classList.remove('active');
+  document.getElementById('winnerCard').classList.remove('active');
+  document.getElementById('debateLog').innerHTML = '';
+}
+</script>
+</body>
+</html>
